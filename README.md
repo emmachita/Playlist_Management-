@@ -21,7 +21,7 @@ so creating a playlist simulator combines what I enjoy!
 
 ## User Stories 
 
-As a user, I want to be able to add a song to my playlist and specify the name, artist, genre, and time.
-As a user, I want to be able to view my list of songs in my playlist
-As a user, I want to be able to search for songs in my playlist by artist or name
-As a user, I want to be able to view the duration of a playlist
+- As a user, I want to be able to add a song to my playlist and specify the name, artist, genre, and time.
+- As a user, I want to be able to view my list of songs in my playlist
+- As a user, I want to be able to search for songs in my playlist by artist or name
+- As a user, I want to be able to view the duration of my playlist
