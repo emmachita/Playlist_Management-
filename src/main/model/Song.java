@@ -27,4 +27,21 @@ public class Song {
         return false; //stub
     }
 
+    //getters
+    public String getName() {
+        return name;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public int getTime() {
+        return time;
+    }
+
 }

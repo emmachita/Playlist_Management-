@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Playlist {
     //attributes/fields
-    private ArrayList<Song> song;
+    private ArrayList<Song> songs;
     private String name;
 
     //constructor
@@ -51,6 +51,15 @@ public class Playlist {
    //EFFECTS: returns the number of songs in the playlist
    public int checkSize() {
         return 0; //stub
+   }
+
+   //getters
+   public List<Song> getSongs() {
+        return songs; 
+   }
+
+   public String getName() {
+        return name;
    }
 
 }
