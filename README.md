@@ -19,3 +19,9 @@ I chose this as my term project because music is a personal interest of mine. I 
 attending concerts, and also sharing my taste in music with people. I also love organzing, something I do quite often on my own time,
 so creating a playlist simulator combines what I enjoy!
 
+## User Stories 
+
+As a user, I want to be able to add a song to my playlist and specify the name, artist, genre, and time.
+As a user, I want to be able to view my list of songs in my playlist
+As a user, I want to be able to search for songs in my playlist by artist or name
+As a user, I want to be able to view the duration of a playlist
