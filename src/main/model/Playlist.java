@@ -48,4 +48,9 @@ public class Playlist {
         return new ArrayList<Song>(); //stub
    }
 
+   //EFFECTS: returns the number of songs in the playlist
+   public int checkSize() {
+        return 0; //stub
+   }
+
 }
