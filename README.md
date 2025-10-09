@@ -8,3 +8,14 @@ A *bulleted* list:
 - item 3
 
 An example of text with **bold** and *italic* fonts.  
+
+I'm thinking of creating a project that allows the user to create music playlists! You'll be able to add or delete songs,
+search songs up by artist or song name, check how many songs are in a playlist, check how long (time) the playlist is,
+and view your playlists. Songs will have attributes such as name, artist, genre and time. 
+This project is meant for people who are music lovers and want an easy way to sort/organize songs into playlists. 
+This can also apply to casual listeners who simply want to create playlists for their favorite songs, moods, activities,
+and so on. 
+I chose this as my term project because music is a personal interest of mine. I love listening to it, finding new artists and songs, 
+attending concerts, and also sharing my taste in music with people. I also love organzing, something I do quite often on my own time,
+so creating a playlist simulator combines what I enjoy!
+
