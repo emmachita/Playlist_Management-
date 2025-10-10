@@ -23,7 +23,7 @@ public class TestPlaylist {
     }
 
     @Test
-    void testAddSong(Song song) {
+    void testAddSong() {
         playlist.addSong(song1);
         playlist.addSong(song2);
 
@@ -31,7 +31,7 @@ public class TestPlaylist {
     }
 
     @Test
-    void testRemoveSong(Song song) {
+    void testRemoveSong() {
         playlist.addSong(song1);
         playlist.addSong(song2);
         playlist.removeSong(song1);
@@ -74,8 +74,8 @@ public class TestPlaylist {
         playlist.addSong(song1);
         playlist.addSong(song2);
 
-        List<Song> search = playlist.artistSearch("atist1");
-        assertEquals("name1", search.get(0).getArtist());
+        List<Song> search = playlist.artistSearch("artist1");
+        assertEquals("artist1", search.get(0).getArtist());
     }
 
     
