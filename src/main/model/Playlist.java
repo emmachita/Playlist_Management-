@@ -43,7 +43,7 @@ public class Playlist {
         System.out.println("Playlist " + name);
 
         for (int i = 0; i < songs.size(); i++) {
-            songs.displaySong();
+            songs.get(i).displaySong();
         }
     }
 
@@ -53,8 +53,8 @@ public class Playlist {
         List<Song> search = new ArrayList<>();
 
         for (int i = 0; i < songs.size(); i++) {
-            if (songs.getName().equals(name)) {
-                search.add(i);
+            if (songs.get(i).getName().equals(name)) {
+                search.add(songs.get(i));
             }
         }
         return search;
@@ -66,8 +66,8 @@ public class Playlist {
        List<Song> search = new ArrayList<>();
 
         for (int i = 0; i < songs.size(); i++) {
-            if (songs.getArtist().equals(artist)) {
-                search.add(i);
+            if (songs.get(i).getArtist().equals(artist)) {
+                search.add(songs.get(i));
             }
         }
         return search;
@@ -75,7 +75,7 @@ public class Playlist {
 
    //EFFECTS: returns the number of songs in the playlist
    public int checkSize() {
-        return songs.size(); //stub
+        return songs.size(); 
    }
 
    //getters
