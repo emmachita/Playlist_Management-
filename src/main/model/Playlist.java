@@ -1,7 +1,6 @@
 package model;
 
 import java.util.*;
-import model.Song;
 
 public class Playlist {
     //attributes/fields
@@ -58,12 +57,12 @@ public class Playlist {
             }
         }
         return search;
-   }
+    }
 
    //REQUIRES: artist
    //EFFECTS: searches through playlist for a song by artist
     public List<Song> artistSearch(String artist) {
-       List<Song> search = new ArrayList<>();
+        List<Song> search = new ArrayList<>();
 
         for (int i = 0; i < songs.size(); i++) {
             if (songs.get(i).getArtist().equals(artist)) {
@@ -71,20 +70,20 @@ public class Playlist {
             }
         }
         return search;
-   }
+    }
 
-   //EFFECTS: returns the number of songs in the playlist
-   public int checkSize() {
+    //EFFECTS: returns the number of songs in the playlist
+    public int checkSize() {
         return songs.size(); 
-   }
+    }
 
-   //getters
-   public List<Song> getSongs() {
+    //getters
+    public List<Song> getSongs() {
         return songs; 
-   }
+    }
 
-   public String getName() {
+    public String getName() {
         return name;
-   }
+    }
 
 }
