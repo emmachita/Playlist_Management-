@@ -1,6 +1,7 @@
 package model;
 
 import java.util.*;
+import model.Song;
 
 public class Playlist {
     //attributes/fields
@@ -12,45 +13,69 @@ public class Playlist {
     //MODIFIES: this
     //EFFECTS: initializes playlist object with given name
     public Playlist(String name) {
-        //stub
+        this.name = name;
+        this.songs = new ArrayList<>();
     }
 
     //methods
     //EFFECTS: adds specified song to playlist
     public void addSong(Song song) {
-        //stub
+        songs.add(song);
     }
 
     //EFFECTS: removes specified song from the playlist
     public void removeSong(Song song) {
-        //stub
+        songs.remove(song);
     }
 
     //EFFECTS: returns the total amount of time within a playlist
     public int getTotalTime() {
-        return 0; //stub
+        int totalTime = 0;
+        
+        for (int i = 0; i < songs.size(); i++) {
+            totalTime += songs.get(i).getTime();
+        }
+        return totalTime;
     }
 
     //EFFECTS: prints out all the songs in a playlist
     public void displaySongs() {
-        //stub
+        System.out.println("Playlist " + name);
+
+        for (int i = 0; i < songs.size(); i++) {
+            songs.displaySong();
+        }
     }
 
     //REQUIRES: name
     //EFFECTS: searches through playlist for a song by name
     public List<Song> nameSearch(String name) {
-        return new ArrayList<Song>(); //stub
+        List<Song> search = new ArrayList<>();
+
+        for (int i = 0; i < songs.size(); i++) {
+            if (songs.getName().equals(name)) {
+                search.add(i);
+            }
+        }
+        return search;
    }
 
    //REQUIRES: artist
    //EFFECTS: searches through playlist for a song by artist
     public List<Song> artistSearch(String artist) {
-        return new ArrayList<Song>(); //stub
+       List<Song> search = new ArrayList<>();
+
+        for (int i = 0; i < songs.size(); i++) {
+            if (songs.getArtist().equals(artist)) {
+                search.add(i);
+            }
+        }
+        return search;
    }
 
    //EFFECTS: returns the number of songs in the playlist
    public int checkSize() {
-        return 0; //stub
+        return songs.size(); //stub
    }
 
    //getters
