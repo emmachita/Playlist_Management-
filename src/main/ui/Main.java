@@ -111,44 +111,40 @@ public class Main {
 
     //EFFECTS: starts the main program
     public void start() {
-       
         boolean running = true;
-
+        
         while (running) {
             menu();
             int userInput = input.nextInt();
             input.nextLine();
 
-            switch(userInput) {
-                case 1: {
-                    createPlaylist();
-                    break;
-                }
-                case 2: {
-                    addSong();
-                    break;
-                }
-                case 3: {
-                    removeSong();
-                    break;
-                }
-                case 4: {
-                    viewSongs();
-                    break;
-                }
-                case 5: {
-                    time();
-                    break;
-                }
-                case 6: {
-                    searchName();
-                    break;
-                }
-                case 7: {
-                    searchArtist();
-                    break;
-                }
-            }
+            choices(userInput);
+        }
+    }
+
+    public void choices(int userInput) {
+        switch (userInput) {
+            case 1: 
+                createPlaylist();
+                break;
+            case 2: 
+                addSong(); 
+                break;
+            case 3: 
+                removeSong(); 
+                break;
+            case 4: 
+                viewSongs(); 
+                break;
+            case 5: 
+                time(); 
+                break;
+            case 6: 
+                searchName();
+                break;
+            case 7: 
+                searchArtist(); 
+                break;
         }
     }
 
