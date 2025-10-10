@@ -12,19 +12,27 @@ public class Song {
     //MODIFIES: this
     //EFFECTS: intialies a new Song object specfied by user input 
     public Song(String name, String artist, String genre, int time) {
-       //stub
+       this.name = name;
+       this.artist = artist;
+       this.genre = genre;
+       this.time = time;
     }
 
     //methods
-    //EFFECTS: prints the song that called this method
+    //EFFECTS: prints the songs name and artist
     public void displaySong() {
-        //stub
+        System.out.println("The name of the song is " + name + " by " + artist + ".");
+    }
+
+    //EFFECTS: prints the songs details, which is the genre and time
+    public void displayDetails() {
+        System.out.println("The genre is " + genre + ". The song is " + time + " seconds long.");
     }
 
     //REQUIRES: artist
     //EFFECTS: will return true if song matches given artist
     public boolean artistMatch(String artist) {
-        return false; //stub
+        return this.artist.equals(artist); 
     }
 
     //getters
