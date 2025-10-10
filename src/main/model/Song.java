@@ -21,7 +21,7 @@ public class Song {
     //methods
     //EFFECTS: prints the songs name and artist
     public void displaySong() {
-        System.out.println("The name of the song is " + name + " by " + artist + ".");
+        System.out.println(name + " by " + artist);
     }
 
     //EFFECTS: prints the songs details, which is the genre and time
