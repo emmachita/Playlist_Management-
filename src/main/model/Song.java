@@ -12,10 +12,10 @@ public class Song {
     //MODIFIES: this
     //EFFECTS: intialies a new Song object specfied by user input 
     public Song(String name, String artist, String genre, int time) {
-       this.name = name;
-       this.artist = artist;
-       this.genre = genre;
-       this.time = time;
+        this.name = name;
+        this.artist = artist;
+        this.genre = genre;
+        this.time = time;
     }
 
     //methods
