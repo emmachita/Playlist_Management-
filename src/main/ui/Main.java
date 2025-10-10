@@ -122,6 +122,7 @@ public class Main {
         }
     }
 
+    //EFFECTS: runs specficed method given by userInput
     public void choices(int userInput) {
         switch (userInput) {
             case 1: 
@@ -147,7 +148,6 @@ public class Main {
                 break;
         }
     }
-
 
     public static void main(String[] args) throws Exception {
         new Main();
