@@ -1,0 +1,29 @@
+package model;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class TestSong {
+    private Song song1;
+    private Song song2;
+
+    @BeforeEach
+    void setUp() {
+        song1 = new Song("name1", "artist1", "genre1", 400);
+        song2 = new Song("name2", "artist2", "genre2", 100);
+    }
+
+    @Test
+    void testArtistMatchTrue() {
+        assertTrue(song2.artistMatch("artist2"));
+    }
+
+    @Test
+    void testArtistMatchFalse() {
+        assertFalse(song2.artistMatch("artist1"));
+    }
+
+}
