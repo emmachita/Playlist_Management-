@@ -25,3 +25,5 @@ so creating a playlist simulator combines what I enjoy!
 - As a user, I want to be able to view my list of songs in my playlist
 - As a user, I want to be able to search for songs in my playlist by artist or name
 - As a user, I want to be able to view the duration of my playlist
+- As a user, I want to be able to save my playlist to file (if I choose to)
+- As a user, I want to be able to load my saved playlist from file (if I choose to)
