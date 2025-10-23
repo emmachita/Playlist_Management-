@@ -7,6 +7,8 @@ import model.Playlist;
 
 public class Main {
     private Playlist playlist;
+    private static final String JSON_STORE = "./data/playlist.json";
+
     Scanner input = new Scanner(System.in);
 
     //EFFECTS: starts/runs the project
@@ -27,6 +29,9 @@ public class Main {
         System.out.println("(5) Check how long is the playlist in seconds");
         System.out.println("(6) Search for song by name in playlist");
         System.out.println("(7) Search for song by artist in playlist");
+        System.out.println("(8) Save your playlist");
+        System.out.println("(9) Load your playlist");
+        System.out.println("(10) quit");
         System.out.println("--------------------------");
         System.out.println("Enter your choice by number!");
     }
@@ -109,6 +114,14 @@ public class Main {
         System.out.println("Found the song!");
     }
 
+    public void savePlaylist() {
+
+    }
+
+    public void loadPlaylist() {
+        
+    }
+
     //EFFECTS: starts the main program
     public void start() {
         boolean running = true;
@@ -145,6 +158,14 @@ public class Main {
                 break;
             case 7: 
                 searchArtist(); 
+                break;
+            case 8: 
+                savePlaylist();
+                break;
+            case 9: 
+                loadPlaylist();
+                break;
+            case 10: 
                 break;
         }
     }
