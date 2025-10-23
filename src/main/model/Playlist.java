@@ -2,7 +2,12 @@ package model;
 
 import java.util.*;
 
-public class Playlist {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Playlist implements Writable {
     //attributes/fields
     private ArrayList<Song> songs;
     private String name;
@@ -84,6 +89,28 @@ public class Playlist {
 
     public String getName() {
         return name;
+    }
+
+    //Took this method from JSONSERIALIZATIONDEMO
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+       
+        json.put("name", name);
+        json.put("songs", songsToJson());
+
+        return json;
+    }
+
+    //EFFECTS: returns the songs in this playlist in JSONArray
+    public JSONArray songsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (int i = 0; i < songs.size(); i++) {
+            jsonArray.put(songs.get(i));
+        }
+
+        return jsonArray;
     }
 
 }
