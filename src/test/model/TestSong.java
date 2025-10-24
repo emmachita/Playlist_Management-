@@ -1,5 +1,6 @@
 package model;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -24,6 +25,14 @@ public class TestSong {
     @Test
     void testArtistMatchFalse() {
         assertFalse(song2.artistMatch("artist1"));
+    }
+
+    @Test
+    void testGetters() {
+        assertEquals("name1", song1.getName());
+        assertEquals("artist2", song2.getArtist());
+        assertEquals("genre1", song1.getGenre());
+        assertEquals(100, song2.getTime());
     }
 
 }
