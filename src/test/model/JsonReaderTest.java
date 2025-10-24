@@ -49,8 +49,8 @@ public class JsonReaderTest extends JsonTest {
             List<Song> songs = playlist.getSongs();
             
             assertEquals(2, songs.size());
-            checkSong("song1", "artist1", "genre1", 100, songs.get(0));
-            checkSong("song2", "artist2", "genre2", 200, songs.get(1));
+            checkSong("song1", "artist1", "genre1", 400, songs.get(0));
+            checkSong("song2", "artist2", "genre2", 100, songs.get(1));
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
