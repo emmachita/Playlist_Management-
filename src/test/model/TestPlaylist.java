@@ -78,5 +78,21 @@ public class TestPlaylist {
         assertEquals("artist1", search.get(0).getArtist());
     }
 
-    
+    @Test
+    void testDisplaySongs() {
+        playlist.addSong(song1);
+        playlist.addSong(song2);
+
+        playlist.displaySongs();
+    }
+
+    @Test
+    void testGetters() {
+        assertEquals("Test Playlist", playlist.getName());
+        
+        playlist.addSong(song1);
+        List<Song> song = playlist.getSongs();
+
+        assertTrue(song.contains(song1));
+    }
 }
