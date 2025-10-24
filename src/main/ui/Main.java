@@ -11,7 +11,7 @@ import model.Playlist;
 
 public class Main {
     private Playlist playlist;
-    private static final String JSON_STORE = "./data/myFile.json";
+    private static final String JSON_STORE = "./data/playlist.json";
     private boolean running;
 
     Scanner input = new Scanner(System.in);

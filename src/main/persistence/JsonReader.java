@@ -44,18 +44,18 @@ public class JsonReader {
     //EFFECTS: parses playlist from JSON object and returns it
     private Playlist parsePlaylist(JSONObject jsonObject) {
         String name = jsonObject.getString("name");
-        Playlist playlist = new Playlist(name); //idk
-        addSongs(playlist, jsonObject); // change this
+        Playlist playlist = new Playlist(name); 
+        addSongs(playlist, jsonObject); 
         return playlist;
     }
 
     //MODIFIES: playlist
     //EFFECTS: parses songs from JSON object and adds them to playlist
     private void addSongs(Playlist playlist, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("thingies");
+        JSONArray jsonArray = jsonObject.getJSONArray("songs");
         for (Object json : jsonArray) {
-            JSONObject nextThingy = (JSONObject) json;
-            addSong(playlist, nextThingy);
+            JSONObject nextSong = (JSONObject) json;
+            addSong(playlist, nextSong);
         }
     }
 

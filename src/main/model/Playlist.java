@@ -107,7 +107,7 @@ public class Playlist implements Writable {
         JSONArray jsonArray = new JSONArray();
 
         for (int i = 0; i < songs.size(); i++) {
-            jsonArray.put(songs.get(i));
+            jsonArray.put(songs.get(i).toJson());
         }
 
         return jsonArray;
