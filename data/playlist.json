@@ -1,0 +1,17 @@
+{
+    "songs": [
+        {
+            "artist": "haha",
+            "name": "hehe",
+            "genre": "rock",
+            "time": 90
+        },
+        {
+            "artist": "aaa",
+            "name": "ooo",
+            "genre": "pop",
+            "time": 34
+        }
+    ],
+    "name": "Hello"
+}
