@@ -7,8 +7,6 @@ import model.Playlist;
 
 import org.json.JSONObject;
 
-import java.io.*;
-
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;
