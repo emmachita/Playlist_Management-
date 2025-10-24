@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.ArrayList;
 
+import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -94,5 +95,13 @@ public class TestPlaylist {
         List<Song> song = playlist.getSongs();
 
         assertTrue(song.contains(song1));
+    }
+
+    @Test
+    void testToJson() {
+        playlist.addSong(song1);
+
+        JSONObject json = playlist.toJson();
+        assertEquals("Test Playlist", json.getString("name"));
     }
 }
