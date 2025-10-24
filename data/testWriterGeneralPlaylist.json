@@ -1,0 +1,17 @@
+{
+    "songs": [
+        {
+            "artist": "artist1",
+            "name": "song1",
+            "genre": "genre1",
+            "time": 400
+        },
+        {
+            "artist": "artist2",
+            "name": "song2",
+            "genre": "genre2",
+            "time": 100
+        }
+    ],
+    "name": "My playlist"
+}
