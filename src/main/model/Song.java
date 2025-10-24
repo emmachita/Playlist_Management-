@@ -1,6 +1,10 @@
 package model;
 
-public class Song {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Song implements Writable {
     //attributes/fields
     private String name;     //name of song
     private String artist;   //artist of song
@@ -50,6 +54,19 @@ public class Song {
 
     public int getTime() {
         return time;
+    }
+
+    //Took this method from JSONSERIALIZATIONDEMO
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+       
+        json.put("name", name);
+        json.put("artist", artist);
+        json.put("genre", genre);
+        json.put("time", time);
+
+        return json;
     }
 
 }
