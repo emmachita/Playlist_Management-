@@ -1,13 +1,18 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import model.Song;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 import model.Playlist;
 
 public class Main {
     private Playlist playlist;
-    private static final String JSON_STORE = "./data/playlist.json";
+    private static final String JSON_STORE = "./data/myFile.json";
+    private boolean running;
 
     Scanner input = new Scanner(System.in);
 
@@ -31,7 +36,7 @@ public class Main {
         System.out.println("(7) Search for song by artist in playlist");
         System.out.println("(8) Save your playlist");
         System.out.println("(9) Load your playlist");
-        System.out.println("(10) quit");
+        System.out.println("(10) Quit");
         System.out.println("--------------------------");
         System.out.println("Enter your choice by number!");
     }
@@ -42,7 +47,7 @@ public class Main {
         System.out.println("Enter playlists name.");
         String playlistName = input.nextLine();
 
-        new Playlist(playlistName);
+        playlist = new Playlist(playlistName);
         System.out.println("You created a playlist!");
     }
 
@@ -115,16 +120,32 @@ public class Main {
     }
 
     public void savePlaylist() {
-
+        JsonWriter jsonWriter = new JsonWriter(JSON_STORE);
+        
+        try {
+            jsonWriter.open();
+            jsonWriter.write(playlist);
+            jsonWriter.close();
+            System.out.println("Saved Playlist " + playlist.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to save your playlist to: " + JSON_STORE);
+        }
     }
 
     public void loadPlaylist() {
-        
+        JsonReader jsonReader = new JsonReader(JSON_STORE);
+
+        try {
+            playlist = jsonReader.read();
+            System.out.println("Loaded Playlist " + playlist.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to retreive playlist from file: " + JSON_STORE);
+        }
     }
 
     //EFFECTS: starts the main program
     public void start() {
-        boolean running = true;
+        running = true;
         
         while (running) {
             menu();
@@ -166,6 +187,7 @@ public class Main {
                 loadPlaylist();
                 break;
             case 10: 
+                running = false;
                 break;
         }
     }

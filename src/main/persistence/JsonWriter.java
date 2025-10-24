@@ -14,7 +14,7 @@ public class JsonWriter {
     private String destination;
 
     //EFFECTS: constructs writer to write to destination file
-    public JsonWriter() {
+    public JsonWriter(String destination) {
         this.destination = destination;
     }
 

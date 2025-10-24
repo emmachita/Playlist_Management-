@@ -44,7 +44,7 @@ public class Playlist implements Writable {
 
     //EFFECTS: prints out all the songs in a playlist
     public void displaySongs() {
-        System.out.println("Playlist " + name);
+        System.out.println("Playlist " + this.name);
 
         for (int i = 0; i < songs.size(); i++) {
             songs.get(i).displaySong();
