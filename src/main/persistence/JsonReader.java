@@ -13,19 +13,24 @@ import org.json.JSONObject;
 
 import model.Playlist;
 
+//All of this code was taken from the JSONSERIALIZATIONDEMO with minor tweaks
 public class JsonReader {
     private String source;
 
-     public JsonReader(String source) {
+    //EFFECTS: constructs reader to read from source file
+    public JsonReader(String source) {
         this.source = source;
     }
 
+    //EFFECTS: reads playlist from file and returns it. Throws Exception if 
+    // an error occurs when reading data from file
     public Playlist read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parsePlaylist(jsonObject);
     }
 
+    //EFFECTS: reads source file as a string and returns it
     private String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
 
@@ -36,7 +41,7 @@ public class JsonReader {
         return contentBuilder.toString();
     }
 
-    // EFFECTS: parses playlist from JSON object and returns it
+    //EFFECTS: parses playlist from JSON object and returns it
     private Playlist parsePlaylist(JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         Playlist playlist = new Playlist(name); //idk
@@ -44,7 +49,8 @@ public class JsonReader {
         return playlist;
     }
 
-    // EFFECTS: parses songs from JSON object and adds them to Playlist
+    //MODIFIES: playlist
+    //EFFECTS: parses songs from JSON object and adds them to playlist
     private void addSongs(Playlist playlist, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("thingies");
         for (Object json : jsonArray) {
@@ -53,7 +59,8 @@ public class JsonReader {
         }
     }
 
-
+    //MODIFIES: playlist
+    //EFFECTS: parses songs from JSON object and adds it to playlist
     private void addSong(Playlist playlist, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         String artist = jsonObject.getString("artist");
@@ -63,6 +70,5 @@ public class JsonReader {
         Song song = new Song(name, artist, genre, time);
         playlist.addSong(song);
     }
-    
 
 }
