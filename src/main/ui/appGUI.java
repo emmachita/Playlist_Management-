@@ -26,6 +26,7 @@ public class appGUI extends JFrame {
         songPanel.setLayout(new BoxLayout(songPanel, BoxLayout.Y_AXIS));
         add(new JScrollPane(songPanel), BorderLayout.CENTER);
 
+        setupSongPanel();
         restartSongPanel();
 
         setVisible(true);
@@ -35,8 +36,6 @@ public class appGUI extends JFrame {
         songPanel.removeAll();
         List<Song> songs = playlist.getSongs();
 
-        songPanel.setBorder(BorderFactory.createTitledBorder("Songs in Playlist"));
-
         for (Song s : songs) {
             JLabel label = new JLabel(s.getName() + " by " + s.getArtist());
             songPanel.add(label);
@@ -44,6 +43,13 @@ public class appGUI extends JFrame {
 
         songPanel.revalidate();
         songPanel.repaint();
+    }
+
+    private void setupSongPanel() {
+        songPanel = new JPanel();
+        songPanel.setLayout(new BoxLayout(songPanel, BoxLayout.Y_AXIS));
+        songPanel.setBorder(BorderFactory.createTitledBorder("Songs in Playlist"));
+        add(new JScrollPane(songPanel), BorderLayout.CENTER);
     }
 
 
