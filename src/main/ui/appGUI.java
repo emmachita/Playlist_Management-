@@ -23,7 +23,7 @@ public class appGUI extends JFrame {
 
         setTitle("Playlist App");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(500, 400);
+        setSize(600, 500);
         setLayout(new BorderLayout());
 
         songPanel = new JPanel();
@@ -62,19 +62,26 @@ public class appGUI extends JFrame {
     //EFFECTS: sets up buttons and actions
     private void setupButtonPanel() {
         JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridLayout(0, 1)); 
+
         JButton addSongButton = new JButton("Add Song");
         JButton removeSongButton = new JButton("Remove Song");
         JButton viewSongsButton = new JButton("View Songs");
+        JButton saveButton = new JButton("Save Playlist");
+        JButton loadButton = new JButton("Load Playlist");
 
         buttonPanel.add(addSongButton);
-        add(buttonPanel, BorderLayout.SOUTH);
         buttonPanel.add(removeSongButton);
         buttonPanel.add(viewSongsButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+        add(buttonPanel, BorderLayout.SOUTH);
 
         addSongButton.addActionListener(e -> addSongOption());
         removeSongButton.addActionListener(e -> removeSongOption());
         viewSongsButton.addActionListener(e -> restartSongPanel());
-        
+        saveButton.addActionListener(e -> savePlaylistOption());
+        loadButton.addActionListener(e -> loadPlaylistOption());  
     }
 
     //EFFECTS: opens mini window prompting user to add a song
