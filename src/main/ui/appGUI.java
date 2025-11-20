@@ -3,9 +3,11 @@ package ui;
 import javax.swing.*;
 import java.awt.*;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 
 import model.Playlist;
 import model.Song;
+import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.util.List;
@@ -114,6 +116,18 @@ public class appGUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Playlist saved !");
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Error: could not save your playlist");
+        }
+    }
+
+    private void loadPlaylistOption() {
+        JsonReader jsonReader = new JsonReader("./data/playlist.json");
+
+        try {
+            playlist = jsonReader.read();
+            restartSongPanel();
+            JOptionPane.showMessageDialog(this, "Playlist loaded !");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error: could not load your playlist");
         }
     }
 
