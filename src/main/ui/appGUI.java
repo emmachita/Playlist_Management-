@@ -60,7 +60,29 @@ public class appGUI extends JFrame {
         JButton songButton = new JButton("Add Song");
         buttonPanel.add(songButton);
         add(buttonPanel, BorderLayout.SOUTH);
+
+        songButton.addActionListener(e -> addSongOption());
         
+    }
+
+    private void addSongOption() {
+        String songName = JOptionPane.showInputDialog(this, "Enter song name:");
+        if (songName == null) return;
+
+        String songArtist = JOptionPane.showInputDialog(this, "Enter artist name:");
+        if (songArtist == null) return;
+
+        String songGenre = JOptionPane.showInputDialog(this, "Enter the genre:");
+        if (songGenre == null) return;
+
+        String time = JOptionPane.showInputDialog(this, "Enter the time in seconds:");
+        if (time == null) return;
+
+        int songTime = Integer.parseInt(time);
+        Song song = new Song(songName, songArtist, songGenre, songTime);
+        playlist.addSong(song);
+
+
     }
 
 
