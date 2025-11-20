@@ -59,13 +59,16 @@ public class appGUI extends JFrame {
         JPanel buttonPanel = new JPanel();
         JButton addSongButton = new JButton("Add Song");
         JButton removeSongButton = new JButton("Remove Song");
+        JButton viewSongsButton = new JButton("View Songs");
 
         buttonPanel.add(addSongButton);
         add(buttonPanel, BorderLayout.SOUTH);
         buttonPanel.add(removeSongButton);
+        buttonPanel.add(viewSongsButton);
 
         addSongButton.addActionListener(e -> addSongOption());
         removeSongButton.addActionListener(e -> removeSongOption());
+        viewSongsButton.addActionListener(e -> restartSongPanel());
         
     }
 
