@@ -57,11 +57,15 @@ public class appGUI extends JFrame {
     //EFFECTS: sets up buttons and actions
     private void setupButtonPanel() {
         JPanel buttonPanel = new JPanel();
-        JButton songButton = new JButton("Add Song");
-        buttonPanel.add(songButton);
-        add(buttonPanel, BorderLayout.SOUTH);
+        JButton addSongButton = new JButton("Add Song");
+        JButton removeSongButton = new JButton("Remove Song");
 
-        songButton.addActionListener(e -> addSongOption());
+        buttonPanel.add(addSongButton);
+        add(buttonPanel, BorderLayout.SOUTH);
+        buttonPanel.add(removeSongButton);
+
+        addSongButton.addActionListener(e -> addSongOption());
+        removeSongButton.addActionListener(e -> removeSongOption());
         
     }
 
@@ -81,8 +85,15 @@ public class appGUI extends JFrame {
         int songTime = Integer.parseInt(time);
         Song song = new Song(songName, songArtist, songGenre, songTime);
         playlist.addSong(song);
+    }
 
+    private void removeSongOption() {
+        String songName = JOptionPane.showInputDialog(this, "Enter the name of the song you want to remove:");
+        if (songName == null) return;
 
+        for (Song s : playlist.nameSearch(songName)) {
+            playlist.removeSong(s);
+        }
     }
 
 
