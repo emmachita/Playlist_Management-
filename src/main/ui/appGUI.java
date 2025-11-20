@@ -11,15 +11,17 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class appGUI extends JFrame {
     //fields 
-    private Playlist playlist;
+    private ArrayList<Playlist> playlists = new ArrayList<>();
+    private Playlist currentPlaylist;
     private JPanel songPanel;
 
     //EFFECTS: creates the main GUI window
     private appGUI() {
-        playlist = new Playlist("My playlist");
+        currentPlaylist = new Playlist("My playlist");
 
         setTitle("Playlist App");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -40,7 +42,7 @@ public class appGUI extends JFrame {
     //EFFECTS: clears panel and then updates all the songs currently in the playlist
     public void restartSongPanel() {
         songPanel.removeAll();
-        List<Song> songs = playlist.getSongs();
+        List<Song> songs = currentPlaylist.getSongs();
 
         for (Song s : songs) {
             JLabel label = new JLabel(s.getName() + " by " + s.getArtist());
@@ -69,12 +71,14 @@ public class appGUI extends JFrame {
         JButton viewSongsButton = new JButton("View Songs");
         JButton saveButton = new JButton("Save Playlist");
         JButton loadButton = new JButton("Load Playlist");
+        JButton newPlaylistButton = new JButton("Create New Playlist");
 
         buttonPanel.add(addSongButton);
         buttonPanel.add(removeSongButton);
         buttonPanel.add(viewSongsButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
+        buttonPanel.add(newPlaylistButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
         addSongButton.addActionListener(e -> addSongOption());
@@ -82,6 +86,7 @@ public class appGUI extends JFrame {
         viewSongsButton.addActionListener(e -> restartSongPanel());
         saveButton.addActionListener(e -> savePlaylistOption());
         loadButton.addActionListener(e -> loadPlaylistOption());  
+        newPlaylistButton.addActionListener(e -> createNewPlaylistOption());
     }
 
     //EFFECTS: opens mini window prompting user to add a song
@@ -100,7 +105,7 @@ public class appGUI extends JFrame {
 
         int songTime = Integer.parseInt(time);
         Song song = new Song(songName, songArtist, songGenre, songTime);
-        playlist.addSong(song);
+        currentPlaylist.addSong(song);
     }
 
     //EFFECTS: opens mini window prompting user to remove a song
@@ -108,8 +113,18 @@ public class appGUI extends JFrame {
         String songName = JOptionPane.showInputDialog(this, "Enter the name of the song you want to remove:");
         if (songName == null) return;
 
-        for (Song s : playlist.nameSearch(songName)) {
-            playlist.removeSong(s);
+        for (Song s : currentPlaylist.nameSearch(songName)) {
+            currentPlaylist.removeSong(s);
+        }
+    }
+
+    private void createNewPlaylistOption() {
+        String name = JOptionPane.showInputDialog("Enter the name for a new playlist:");
+        if (name != null) {
+            currentPlaylist = new Playlist(name);
+            playlists.add(currentPlaylist);
+            restartSongPanel();
+            JOptionPane.showMessageDialog(this, "Created new playlist: " + name);
         }
     }
 
@@ -118,7 +133,7 @@ public class appGUI extends JFrame {
 
         try {
             jsonWriter.open();
-            jsonWriter.write(playlist);
+            jsonWriter.write(currentPlaylist);
             jsonWriter.close();
             JOptionPane.showMessageDialog(this, "Playlist saved !");
         } catch (FileNotFoundException e) {
@@ -130,7 +145,7 @@ public class appGUI extends JFrame {
         JsonReader jsonReader = new JsonReader("./data/playlist.json");
 
         try {
-            playlist = jsonReader.read();
+            currentPlaylist = jsonReader.read();
             restartSongPanel();
             JOptionPane.showMessageDialog(this, "Playlist loaded !");
         } catch (IOException e) {
