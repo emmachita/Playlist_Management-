@@ -27,6 +27,7 @@ public class appGUI extends JFrame {
         add(new JScrollPane(songPanel), BorderLayout.CENTER);
 
         setupSongPanel();
+        setupButtonPanel();
         restartSongPanel();
 
         setVisible(true);
@@ -45,11 +46,21 @@ public class appGUI extends JFrame {
         songPanel.repaint();
     }
 
+    //EFFECTS: sets up the panel to display songs
     private void setupSongPanel() {
         songPanel = new JPanel();
         songPanel.setLayout(new BoxLayout(songPanel, BoxLayout.Y_AXIS));
         songPanel.setBorder(BorderFactory.createTitledBorder("Songs in Playlist"));
         add(new JScrollPane(songPanel), BorderLayout.CENTER);
+    }
+
+    //EFFECTS: sets up buttons and actions
+    private void setupButtonPanel() {
+        JPanel buttonPanel = new JPanel();
+        JButton songButton = new JButton("Add Song");
+        buttonPanel.add(songButton);
+        add(buttonPanel, BorderLayout.SOUTH);
+        
     }
 
 
