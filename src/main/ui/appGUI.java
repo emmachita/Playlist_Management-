@@ -2,9 +2,11 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.FileNotFoundException;
 
 import model.Playlist;
 import model.Song;
+import persistence.JsonWriter;
 
 import java.util.List;
 
@@ -33,6 +35,7 @@ public class appGUI extends JFrame {
         setVisible(true);
     }
 
+    //EFFECTS: clears panel and then updates all the songs currently in the playlist
     public void restartSongPanel() {
         songPanel.removeAll();
         List<Song> songs = playlist.getSongs();
@@ -72,6 +75,7 @@ public class appGUI extends JFrame {
         
     }
 
+    //EFFECTS: opens mini window prompting user to add a song
     private void addSongOption() {
         String songName = JOptionPane.showInputDialog(this, "Enter song name:");
         if (songName == null) return;
@@ -90,12 +94,26 @@ public class appGUI extends JFrame {
         playlist.addSong(song);
     }
 
+    //EFFECTS: opens mini window prompting user to remove a song
     private void removeSongOption() {
         String songName = JOptionPane.showInputDialog(this, "Enter the name of the song you want to remove:");
         if (songName == null) return;
 
         for (Song s : playlist.nameSearch(songName)) {
             playlist.removeSong(s);
+        }
+    }
+
+    private void savePlaylistOption() {
+        JsonWriter jsonWriter = new JsonWriter("./data/playlist.json");
+
+        try {
+            jsonWriter.open();
+            jsonWriter.write(playlist);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Playlist saved !");
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Error: could not save your playlist");
         }
     }
 
