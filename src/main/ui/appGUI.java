@@ -72,6 +72,7 @@ public class appGUI extends JFrame {
         JButton saveButton = new JButton("Save Playlist");
         JButton loadButton = new JButton("Load Playlist");
         JButton newPlaylistButton = new JButton("Create New Playlist");
+        JButton switchPlaylistButton = new JButton("Switch Playlist");
 
         buttonPanel.add(addSongButton);
         buttonPanel.add(removeSongButton);
@@ -79,6 +80,7 @@ public class appGUI extends JFrame {
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
         buttonPanel.add(newPlaylistButton);
+        buttonPanel.add(switchPlaylistButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
         addSongButton.addActionListener(e -> addSongOption());
@@ -87,6 +89,7 @@ public class appGUI extends JFrame {
         saveButton.addActionListener(e -> savePlaylistOption());
         loadButton.addActionListener(e -> loadPlaylistOption());  
         newPlaylistButton.addActionListener(e -> createNewPlaylistOption());
+        switchPlaylistButton.addActionListener(e -> switchPlaylistOption());
     }
 
     //EFFECTS: opens mini window prompting user to add a song
@@ -118,6 +121,7 @@ public class appGUI extends JFrame {
         }
     }
 
+    //EFFECTS: allows user to create new playlists
     private void createNewPlaylistOption() {
         String name = JOptionPane.showInputDialog("Enter the name for a new playlist:");
         if (name != null) {
@@ -125,6 +129,21 @@ public class appGUI extends JFrame {
             playlists.add(currentPlaylist);
             restartSongPanel();
             JOptionPane.showMessageDialog(this, "Created new playlist: " + name);
+        }
+    }
+
+    //EFFECTS: allows the user to switch between playlists
+    private void switchPlaylistOption() {
+        if (playlists.isEmpty()) return;
+
+        JComboBox<Playlist> comboBox = new JComboBox<>(playlists.toArray(new Playlist[0]));
+        
+        //opens a popup that displays "Select a playlist"
+        int result = JOptionPane.showConfirmDialog(this, comboBox, "Select a playlist:", JOptionPane.OK_CANCEL_OPTION);
+
+        if (result == JOptionPane.OK_OPTION) {
+            currentPlaylist = (Playlist) comboBox.getSelectedItem();
+            restartSongPanel();
         }
     }
 
