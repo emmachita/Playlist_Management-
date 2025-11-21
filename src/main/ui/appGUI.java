@@ -226,42 +226,53 @@ public class AppGUI extends JFrame {
         }
     }
 
-    private void setupGraph() { 
-        JPanel graphPanel = new JPanel() {
+    private void setupGraph() {
+        JPanel graphPanel = createGraphPanel();
+        graphPanel.setPreferredSize(new Dimension(600, 200));
+        JOptionPane.showMessageDialog(this, graphPanel, "Song Times Graph", JOptionPane.PLAIN_MESSAGE);
+    }
 
+    private JPanel createGraphPanel() {
+        return new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-
-                List<Song> songs = currentPlaylist.getSongs();
-                if (songs.isEmpty()) {
-                    return;
+                createGraph(g);
                 }
+            };
+    }
 
-                int width = getWidth();
-                int height = getHeight();
-                int barW = width / songs.size();
-                int maxTime = 0;
+    private void createGraph(Graphics g) { 
+        List<Song> songs = currentPlaylist.getSongs();
+        if (songs.isEmpty()) {
+            return;
+        }
 
-                for (Song s : songs) {
-                    if (s.getTime() > maxTime) {
-                        maxTime = s.getTime();
-                    }
-                }
+        int width = songPanel.getWidth();
+        int height = songPanel.getHeight();
+        int barW = width / songs.size();
+        int maxTime = getMaxTime(songs);
+  
+        for (int i = 0; i < songs.size(); i++) {
+            Song s = songs.get(i);
+            int barH = (int)(((double)s.getTime() / maxTime) * (height - 20));
+            g.setColor(Color.PINK);
+            g.fillRect(i * barW, height - barH, barW - 5, barH);
+            g.setColor(Color.BLACK);
+            g.drawString(s.getName(), i * barW, height - 5);
+        }
+    
+    }
 
-                for (int i = 0; i < songs.size(); i++) {
-                    Song s = songs.get(i);
-                    int barH = (int)(((double)s.getTime() / maxTime) * (height - 20));
-                    g.setColor(Color.PINK);
-                    g.fillRect(i * barW, height - barH, barW - 5, barH);
-                    g.setColor(Color.BLACK);
-                    g.drawString(s.getName(), i * barW, height - 5);
-                }
+    private int getMaxTime(List<Song> songs) {
+        int max = 0;
+
+        for (Song s : songs) {
+            if (s.getTime() > max) {
+                max = s.getTime();
             }
-
-        };
-        graphPanel.setPreferredSize(new Dimension(600, 200));
-        JOptionPane.showMessageDialog(this, graphPanel, "Song Times Graph", JOptionPane.PLAIN_MESSAGE);
+        }
+        return max;
     }
 
 
