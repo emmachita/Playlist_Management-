@@ -157,6 +157,7 @@ public class Main {
     }
 
     //EFFECTS: runs specficed method given by userInput
+    @SuppressWarnings("methodlength")
     public void choices(int userInput) {
         switch (userInput) {
             case 1: 
