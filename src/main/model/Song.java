@@ -24,13 +24,13 @@ public class Song implements Writable {
 
     //methods
     //EFFECTS: prints the songs name and artist
-    public void displaySong() {
-        System.out.println(name + " by " + artist);
+    public String displaySong() {
+        return name + " by " + artist;
     }
 
     //EFFECTS: prints the songs details, which is the genre and time
-    public void displayDetails() {
-        System.out.println("The genre is " + genre + ". The song is " + time + " seconds long.");
+    public String displayDetails() {
+        return "The genre is " + genre + ". The song is " + time + " seconds long.";
     }
 
     //REQUIRES: artist
