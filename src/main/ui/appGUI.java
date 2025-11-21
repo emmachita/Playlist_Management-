@@ -5,6 +5,7 @@ import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import model.ExcludeFromJacocoGeneratedReport;
 import model.Playlist;
 import model.Song;
 import persistence.JsonReader;
@@ -13,15 +14,23 @@ import persistence.JsonWriter;
 import java.util.List;
 import java.util.ArrayList;
 
+@ExcludeFromJacocoGeneratedReport 
 public class appGUI extends JFrame {
     //fields 
     private ArrayList<Playlist> playlists = new ArrayList<>();
     private Playlist currentPlaylist;
     private JPanel songPanel;
 
+    private JButton addSongButton;
+    private JButton removeSongButton;
+    private JButton viewSongsButton;
+    private JButton saveButton;
+    private JButton loadButton;
+
     //EFFECTS: creates the main GUI window
     private appGUI() {
-        currentPlaylist = new Playlist("My playlist");
+        // currentPlaylist = new ArrayList<>();
+        // currentPlaylist = null;
 
         setTitle("Playlist App");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -34,7 +43,7 @@ public class appGUI extends JFrame {
 
         setupSongPanel();
         setupButtonPanel();
-        restartSongPanel();
+        // restartSongPanel();
 
         setVisible(true);
     }
@@ -66,22 +75,27 @@ public class appGUI extends JFrame {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new GridLayout(0, 1)); 
 
-        JButton addSongButton = new JButton("Add Song");
-        JButton removeSongButton = new JButton("Remove Song");
-        JButton viewSongsButton = new JButton("View Songs");
-        JButton saveButton = new JButton("Save Playlist");
-        JButton loadButton = new JButton("Load Playlist");
+        addSongButton = new JButton("Add Song");
+        removeSongButton = new JButton("Remove Song");
+        viewSongsButton = new JButton("View Songs");
+        saveButton = new JButton("Save Playlist");
+        loadButton = new JButton("Load Playlist");
         JButton newPlaylistButton = new JButton("Create New Playlist");
         JButton switchPlaylistButton = new JButton("Switch Playlist");
 
+        buttonPanel.add(newPlaylistButton);
         buttonPanel.add(addSongButton);
         buttonPanel.add(removeSongButton);
         buttonPanel.add(viewSongsButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
-        buttonPanel.add(newPlaylistButton);
         buttonPanel.add(switchPlaylistButton);
         add(buttonPanel, BorderLayout.SOUTH);
+
+        addSongButton.setEnabled(false);
+        removeSongButton.setEnabled(false);
+        viewSongsButton.setEnabled(false);
+        saveButton.setEnabled(false);
 
         addSongButton.addActionListener(e -> addSongOption());
         removeSongButton.addActionListener(e -> removeSongOption());
@@ -124,12 +138,20 @@ public class appGUI extends JFrame {
     //EFFECTS: allows user to create new playlists
     private void createNewPlaylistOption() {
         String name = JOptionPane.showInputDialog("Enter the name for a new playlist:");
-        if (name != null) {
-            currentPlaylist = new Playlist(name);
-            playlists.add(currentPlaylist);
-            restartSongPanel();
-            JOptionPane.showMessageDialog(this, "Created new playlist: " + name);
-        }
+        if (name == null || name.isEmpty()) return;
+        
+        Playlist newPlaylist = new Playlist(name);
+        playlists.add(newPlaylist);
+        currentPlaylist = newPlaylist;
+
+        addSongButton.setEnabled(true);
+        removeSongButton.setEnabled(true);
+        viewSongsButton.setEnabled(true);
+        saveButton.setEnabled(true);
+
+        restartSongPanel();
+        JOptionPane.showMessageDialog(this, "Created new playlist: " + name);
+
     }
 
     //EFFECTS: allows the user to switch between playlists
@@ -143,6 +165,12 @@ public class appGUI extends JFrame {
 
         if (result == JOptionPane.OK_OPTION) {
             currentPlaylist = (Playlist) comboBox.getSelectedItem();
+
+            addSongButton.setEnabled(true);
+            removeSongButton.setEnabled(true);
+            viewSongsButton.setEnabled(true);
+            saveButton.setEnabled(true);
+
             restartSongPanel();
         }
     }
