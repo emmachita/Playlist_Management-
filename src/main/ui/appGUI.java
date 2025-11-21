@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 @ExcludeFromJacocoGeneratedReport 
-public class appGUI extends JFrame {
+public class AppGUI extends JFrame {
     //fields 
     private ArrayList<Playlist> playlists = new ArrayList<>();
     private Playlist currentPlaylist;
@@ -28,7 +28,7 @@ public class appGUI extends JFrame {
     private JButton loadButton;
 
     //EFFECTS: creates the main GUI window
-    private appGUI() {
+    private AppGUI() {
         // currentPlaylist = new ArrayList<>();
         // currentPlaylist = null;
 
@@ -82,20 +82,12 @@ public class appGUI extends JFrame {
         loadButton = new JButton("Load Playlist");
         JButton newPlaylistButton = new JButton("Create New Playlist");
         JButton switchPlaylistButton = new JButton("Switch Playlist");
+        JButton showGraphButton = new JButton("Show Song Times Graph");
 
-        buttonPanel.add(newPlaylistButton);
-        buttonPanel.add(addSongButton);
-        buttonPanel.add(removeSongButton);
-        buttonPanel.add(viewSongsButton);
-        buttonPanel.add(saveButton);
-        buttonPanel.add(loadButton);
-        buttonPanel.add(switchPlaylistButton);
+        addButtons(buttonPanel, newPlaylistButton, switchPlaylistButton, showGraphButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
-        addSongButton.setEnabled(false);
-        removeSongButton.setEnabled(false);
-        viewSongsButton.setEnabled(false);
-        saveButton.setEnabled(false);
+        setButtonsFalse();
 
         addSongButton.addActionListener(e -> addSongOption());
         removeSongButton.addActionListener(e -> removeSongOption());
@@ -104,21 +96,49 @@ public class appGUI extends JFrame {
         loadButton.addActionListener(e -> loadPlaylistOption());  
         newPlaylistButton.addActionListener(e -> createNewPlaylistOption());
         switchPlaylistButton.addActionListener(e -> switchPlaylistOption());
+        showGraphButton.addActionListener(e -> setupGraph());
+    }
+
+    private void setButtonsFalse() {
+        addSongButton.setEnabled(false);
+        removeSongButton.setEnabled(false);
+        viewSongsButton.setEnabled(false);
+        saveButton.setEnabled(false);
+    }
+
+    private void addButtons(JPanel buttonPanel, JButton newPlaylistButton, JButton switchPlaylistButton,
+            JButton showGraphButton) {
+        buttonPanel.add(newPlaylistButton);
+        buttonPanel.add(addSongButton);
+        buttonPanel.add(removeSongButton);
+        buttonPanel.add(viewSongsButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+        buttonPanel.add(switchPlaylistButton);
+        buttonPanel.add(showGraphButton);
     }
 
     //EFFECTS: opens mini window prompting user to add a song
     private void addSongOption() {
         String songName = JOptionPane.showInputDialog(this, "Enter song name:");
-        if (songName == null) return;
+        if (songName == null) {
+            return;
+        }
 
         String songArtist = JOptionPane.showInputDialog(this, "Enter artist name:");
-        if (songArtist == null) return;
+        if (songArtist == null) {
+            return;
+        }
 
         String songGenre = JOptionPane.showInputDialog(this, "Enter the genre:");
-        if (songGenre == null) return;
+        if (songGenre == null) {
+            return;
+        }
 
         String time = JOptionPane.showInputDialog(this, "Enter the time in seconds:");
-        if (time == null) return;
+        if (time == null) {
+            return;
+        }
 
         int songTime = Integer.parseInt(time);
         Song song = new Song(songName, songArtist, songGenre, songTime);
@@ -128,7 +148,9 @@ public class appGUI extends JFrame {
     //EFFECTS: opens mini window prompting user to remove a song
     private void removeSongOption() {
         String songName = JOptionPane.showInputDialog(this, "Enter the name of the song you want to remove:");
-        if (songName == null) return;
+        if (songName == null) {
+            return;
+        }
 
         for (Song s : currentPlaylist.nameSearch(songName)) {
             currentPlaylist.removeSong(s);
@@ -138,7 +160,9 @@ public class appGUI extends JFrame {
     //EFFECTS: allows user to create new playlists
     private void createNewPlaylistOption() {
         String name = JOptionPane.showInputDialog("Enter the name for a new playlist:");
-        if (name == null || name.isEmpty()) return;
+        if (name == null || name.isEmpty()) {
+            return;
+        }
         
         Playlist newPlaylist = new Playlist(name);
         playlists.add(newPlaylist);
@@ -156,7 +180,9 @@ public class appGUI extends JFrame {
 
     //EFFECTS: allows the user to switch between playlists
     private void switchPlaylistOption() {
-        if (playlists.isEmpty()) return;
+        if (playlists.isEmpty()) {
+            return;
+        }
 
         JComboBox<Playlist> comboBox = new JComboBox<>(playlists.toArray(new Playlist[0]));
         
@@ -200,9 +226,47 @@ public class appGUI extends JFrame {
         }
     }
 
+    private void setupGraph() { 
+        JPanel graphPanel = new JPanel() {
+
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+
+                List<Song> songs = currentPlaylist.getSongs();
+                if (songs.isEmpty()) {
+                    return;
+                }
+
+                int width = getWidth();
+                int height = getHeight();
+                int barW = width / songs.size();
+                int maxTime = 0;
+
+                for (Song s : songs) {
+                    if (s.getTime() > maxTime) {
+                        maxTime = s.getTime();
+                    }
+                }
+
+                for (int i = 0; i < songs.size(); i++) {
+                    Song s = songs.get(i);
+                    int barH = (int)(((double)s.getTime() / maxTime) * (height - 20));
+                    g.setColor(Color.PINK);
+                    g.fillRect(i * barW, height - barH, barW - 5, barH);
+                    g.setColor(Color.BLACK);
+                    g.drawString(s.getName(), i * barW, height - 5);
+                }
+            }
+
+        };
+        graphPanel.setPreferredSize(new Dimension(600, 200));
+        JOptionPane.showMessageDialog(this, graphPanel, "Song Times Graph", JOptionPane.PLAIN_MESSAGE);
+    }
+
 
     public static void main(String[] args) {
-        new appGUI();
+        new AppGUI();
     }
 
 }
