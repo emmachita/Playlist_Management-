@@ -99,6 +99,7 @@ public class AppGUI extends JFrame {
         showGraphButton.addActionListener(e -> setupGraph());
     }
 
+    //EFFECTS: sets all buttons to false
     private void setButtonsFalse() {
         addSongButton.setEnabled(false);
         removeSongButton.setEnabled(false);
@@ -106,6 +107,7 @@ public class AppGUI extends JFrame {
         saveButton.setEnabled(false);
     }
 
+    //EFFECTS: adds all buttons to the panel
     private void addButtons(JPanel buttonPanel, JButton newPlaylistButton, JButton switchPlaylistButton,
             JButton showGraphButton) {
         buttonPanel.add(newPlaylistButton);
@@ -201,6 +203,7 @@ public class AppGUI extends JFrame {
         }
     }
 
+    //EFFECTS: saves the playlist
     private void savePlaylistOption() {
         JsonWriter jsonWriter = new JsonWriter("./data/playlist.json");
 
@@ -214,6 +217,7 @@ public class AppGUI extends JFrame {
         }
     }
 
+    //EFFECTS: loads the saved playlist
     private void loadPlaylistOption() {
         JsonReader jsonReader = new JsonReader("./data/playlist.json");
 
@@ -226,12 +230,15 @@ public class AppGUI extends JFrame {
         }
     }
 
+    //MODIFIES: this
+    //EFFECTS: creates and displays a window with a bar graph of song times 
     private void setupGraph() {
         JPanel graphPanel = createGraphPanel();
         graphPanel.setPreferredSize(new Dimension(600, 200));
         JOptionPane.showMessageDialog(this, graphPanel, "Song Times Graph", JOptionPane.PLAIN_MESSAGE);
     }
 
+    //EFFECTS: returns a JPanel that draws the graph
     private JPanel createGraphPanel() {
         return new JPanel() {
             @Override
@@ -242,6 +249,8 @@ public class AppGUI extends JFrame {
             };
     }
 
+    //EFFECTS: draws bar graph for each songs time given by the Graphics object
+    //         does nothing if the playlist is empty
     private void createGraph(Graphics g) { 
         List<Song> songs = currentPlaylist.getSongs();
         if (songs.isEmpty()) {
@@ -264,6 +273,7 @@ public class AppGUI extends JFrame {
     
     }
 
+    //EFFECTS: returns the max time from the playlist
     private int getMaxTime(List<Song> songs) {
         int max = 0;
 
