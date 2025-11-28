@@ -3,6 +3,8 @@ package model;
 import org.json.JSONObject;
 
 import persistence.Writable;
+import model.Event;
+import model.EventLog;
 
 public class Song implements Writable {
     //attributes/fields

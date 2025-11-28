@@ -6,6 +6,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
+import model.Event;
+import model.EventLog;
 
 public class Playlist implements Writable {
     //attributes/fields
@@ -19,17 +21,20 @@ public class Playlist implements Writable {
     public Playlist(String name) {
         this.name = name;
         this.songs = new ArrayList<>();
+        EventLog.getInstance().logEvent(new Event("Playlist " + name + " created"));
     }
 
     //methods
     //EFFECTS: adds specified song to playlist
     public void addSong(Song song) {
         songs.add(song);
+        EventLog.getInstance().logEvent(new Event("Song " + song.getName() + " added to playlist"));
     }
 
     //EFFECTS: removes specified song from the playlist
     public void removeSong(Song song) {
         songs.remove(song);
+        EventLog.getInstance().logEvent(new Event("Song " + song.getName() + " removed from playlist"));
     }
 
     //EFFECTS: returns the total amount of time within a playlist
