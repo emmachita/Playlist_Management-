@@ -5,6 +5,11 @@ import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import model.Event;
+import model.EventLog;
+
 import model.ExcludeFromJacocoGeneratedReport;
 import model.Playlist;
 import model.Song;
@@ -29,9 +34,6 @@ public class AppGUI extends JFrame {
 
     //EFFECTS: creates the main GUI window
     private AppGUI() {
-        // currentPlaylist = new ArrayList<>();
-        // currentPlaylist = null;
-
         setTitle("Playlist App");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(600, 500);
@@ -45,7 +47,26 @@ public class AppGUI extends JFrame {
         setupButtonPanel();
         // restartSongPanel();
 
+        windowListener();
+
         setVisible(true);
+    }
+
+    private void windowListener() {
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+            printLog();
+            // dispose();
+            System.exit(0);
+            }
+        });
+    }
+
+    private void printLog() {
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e.toString());
+        }
     }
 
     //EFFECTS: clears panel and then updates all the songs currently in the playlist
@@ -284,7 +305,6 @@ public class AppGUI extends JFrame {
         }
         return max;
     }
-
 
     public static void main(String[] args) {
         new AppGUI();
