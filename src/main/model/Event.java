@@ -1,6 +1,7 @@
 package model;
 
 import java.util.Calendar;
+import java.util.Date;
 
 public class Event {
     private static final int HASH_CONSTANT = 13;

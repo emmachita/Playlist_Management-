@@ -2,6 +2,10 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Iterator;
+
+import java.util.Calendar;
+import java.util.Date;
 
 public class EventLog implements Iterable<Event> {
     /** the only EventLog in the system (Singleton Design Pattern) */
@@ -51,4 +55,4 @@ public class EventLog implements Iterable<Event> {
 	}
 }
 
-}
+
