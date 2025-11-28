@@ -27,3 +27,16 @@ so creating a playlist simulator combines what I enjoy!
 - As a user, I want to be able to view the duration of my playlist
 - As a user, I want to be able to save my playlist to file (if I choose to)
 - As a user, I want to be able to load my saved playlist from file (if I choose to)
+
+
+Thu Nov 27 16:47:24 PST 2025
+Playlist Playlist 1 created
+Thu Nov 27 16:47:37 PST 2025
+Song Song1 added to playlist
+Thu Nov 27 16:47:59 PST 2025
+Song Song2 added to playlist
+Thu Nov 27 16:48:19 PST 2025
+Song Song3 added to playlist
+Thu Nov 27 16:48:26 PST 2025
+Song Song3 removed from playlist
+PS C:\Users\emmac\OneDrive - UBC\UBC\Software Construction\ProjectStarter>
