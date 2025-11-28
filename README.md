@@ -40,3 +40,9 @@ Song Song3 added to playlist
 Thu Nov 27 16:48:26 PST 2025
 Song Song3 removed from playlist
 PS C:\Users\emmac\OneDrive - UBC\UBC\Software Construction\ProjectStarter>
+
+Phase 4: Task 3
+
+If I had extra time to refactor my project code, I would work on maybe the relationship between my Playlist and Song classes.
+Currently, my classes reference eachother directly which increases coupling. To avoid making the relationship more complex, a better design might be creating some superclass responsible for handling changes to songs and playlists. This would make it easier to modify and 
+test my project in the future. 
